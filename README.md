@@ -1,41 +1,58 @@
-# Overview:
+# GitHub Followers
 
-This project is a simple project using Swift programming language, I build it without VIPER architecture. I really like VIPER, but I focus at this project on using 100% programmatic UI, also I like Interface Builder and I work on it at my projects, so at this project I used code to make the UI to help who is use code to write code less by provide some useful extensions.
+Search for a GitHub user, browse their followers and save your favorites. The UI is written entirely in code, with no third-party libraries.
 
+![Swift](https://img.shields.io/badge/Swift-5-F05138) ![iOS](https://img.shields.io/badge/iOS-13.2%2B-000000) ![UI](https://img.shields.io/badge/UI-Programmatic%20UIKit-2396F3)
 
+## Features
 
-# App:
+- Search by username
+- Follower grid with paging and live filtering
+- Profile sheet with repositories, gists, followers and following
+- Favorites saved on the device
+- English and Arabic
+- Custom alerts, loading view and empty state
 
-- The user can enter a GitHub username and retrieve a list of that username's followers.
-- The user can search within these followers for a specific follower.
-- The user is able to tap on a follower from that list to get more information about that follower. 
-- The user is able to save favorite username searches so they don’t have to type them every time. This needs to persist between app launches.
+## How it is built
 
-# Details:
+| Part | Approach |
+| --- | --- |
+| Networking | `URLSession` behind protocols, with typed endpoints |
+| Data access | `UsersRepository` |
+| Images | Downloaded once and kept in `NSCache` |
+| Favorites | `Codable` values in `UserDefaults` |
+| Layout | Auto Layout helpers in `Extensions/UIKit/UIView` |
 
-- 100% programmatic UI - No Storyboard
-- No 3rd Party Libraries
+## Getting started
 
-- Use the GitHub API - No authentication needed 
-    - Followers endpoint - https://developer.github.com/v3/users/followers/
-    - User info endpoint - https://developer.github.com/v3/users/
-    
-- This project include Network Layer using URLSession
-- Codable
-- Image loading and Caching
-- Support Localization
+```bash
+git clone https://github.com/m7amdelbana/ios-githubfollowers.git
+cd ios-githubfollowers
+open "GitHubFollowers.xcodeproj"
+```
 
+Pick a simulator and press **⌘R**. To run on a device, choose your own team under **Signing & Capabilities**. The app uses the public [GitHub REST API](https://docs.github.com/rest) and needs no token. GitHub limits how many requests you can make per hour without signing in.
 
+## Project structure
 
-# Design:
+```text
+GitHubFollowers/
+  Modules/         One folder per screen
+  Network/         API client, services and models
+  Repository/      Data access used by the screens
+  ReusableViews/   Buttons, labels, alerts and more
+  Utils/           Storage, language and logging
+  Extensions/      Swift and UIKit helpers
+```
 
-- 100% Responsive UI  design.
-- Dark and Light mode.
+## See also
 
-# Author
+[ios-githubfollowers-storyboards](https://github.com/m7amdelbana/ios-githubfollowers-storyboards) builds the same idea with storyboards and VIPER.
 
-Created by Mohamed Elbana on 2020. Copyright © 2020 Mohamed Elbana.
-[LinkedIN](https://www.linkedin.com/in/mohamed-elbana-a5a214ab)
+> Written in 2020 as a learning sample. Some APIs and dependencies have newer versions today.
 
-Please don't hesitate to ask any clarifying questions about the project if you have any.
+## Author
 
+**Mohamed Elbana** · [GitHub](https://github.com/m7amdelbana) · [LinkedIn](https://www.linkedin.com/in/mohamed-elbana-a5a214ab)
+
+Questions and suggestions are welcome: please open an issue.
